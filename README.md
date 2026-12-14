@@ -284,5 +284,9 @@ round trip through disk. `.github/workflows/ci.yml` runs the suite on Python 3.1
 `plan` on the example tree, failing if the plan changed a single byte of it.
 
 ## Licence
+The condition day-id mapping and clock arithmetic were adapted from
+[striya-plan](https://github.com/mohamedsalahmohamedsalah982021-png/striya-plan),
+which is MIT licensed under the same copyright holder.
+
 
 MIT. See [LICENSE](LICENSE).
