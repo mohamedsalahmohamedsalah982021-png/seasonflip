@@ -34,7 +34,7 @@ __all__ = [
 
 KIND_N = "N"
 KIND_JOB = "Job"
-KIND_AUTOSTYRIA = "AutoStyria"
+KIND_AUTOSTYRIA = "AutoStriya"
 
 #: Longest suffix first, so `.Job.json` is not read as `.J.json`.
 SUFFIXES: tuple[tuple[str, str], ...] = (

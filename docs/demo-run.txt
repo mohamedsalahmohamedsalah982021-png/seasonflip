@@ -10,7 +10,7 @@ schedule mode file: summer
 
 4 character(s), 4 profile file(s), 4 with changes
 
-TestServer/SampleN (AutoStyria)
+TestServer/SampleN (AutoStriya)
   TestServer_SampleN.AutoStyria.json  2 block(s), 8 change(s)
     Conditions[0].if[0]          day  79 -> 78  (Friday)
     Conditions[0].if[1]          day  80 -> 79  (Saturday)

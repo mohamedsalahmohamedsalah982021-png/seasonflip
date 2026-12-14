@@ -64,7 +64,7 @@ schedule mode file: summer
 
 4 character(s), 4 profile file(s), 4 with changes
 
-TestServer/SampleN (AutoStyria)
+TestServer/SampleN (AutoStriya)
   TestServer_SampleN.AutoStyria.json  2 block(s), 8 change(s)
     Conditions[0].if[0]          day  79 -> 78  (Friday)
     Conditions[0].if[1]          day  80 -> 79  (Saturday)
@@ -252,7 +252,7 @@ CI gate.
   the profiles' own time values contradict the direction, the plan is refused until `--force`
   (see "Which season is this?" above).
 - It does not touch `.Lamp.json`, `.Exit.json` or any other profile kind: the profiles it
-  migrates are `N`, `Job` (including the older `.J.json`) and `AutoStyria`, which are the ones
+  migrates are `N`, `Job` (including the older `.J.json`) and `AutoStriya`, which are the ones
   that carry conditions a season change moves.
 - It does not repair a profile that is not valid JSON: it stops and names the file.
 

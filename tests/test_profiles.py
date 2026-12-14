@@ -23,7 +23,7 @@ def test_the_profile_kinds_that_are_discovered(summer_config):
     write_json(summer_config / "AutoStyria_JobSchedule.json", {"enabled": True})
     profiles = discover_profiles(summer_config)
     assert [(profile.relative, profile.kind) for profile in profiles] == [
-        ("TestServer_SampleN.AutoStyria.json", "AutoStyria"),
+        ("TestServer_SampleN.AutoStyria.json", "AutoStriya"),
         ("TestServer_SampleN.J.json", "Job"),
         ("TestServer_SampleN.Job.json", "Job"),
         ("TestServer_SampleN.N.json", "N"),

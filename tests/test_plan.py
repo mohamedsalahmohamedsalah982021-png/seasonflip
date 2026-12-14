@@ -139,9 +139,9 @@ def test_the_generated_autostyria_profile_is_migrated_too(tmp_path):
     )
     plan = build_plan(config, "winter")
     kinds = {file.profile.relative: file.profile.kind for file in plan.files}
-    assert kinds["TestServer_Alpha.AutoStyria.json"] == "AutoStyria"
-    generated = next(file for file in plan.files if file.profile.kind == "AutoStyria")
+    assert kinds["TestServer_Alpha.AutoStyria.json"] == "AutoStriya"
+    generated = next(file for file in plan.files if file.profile.kind == "AutoStriya")
     assert generated.changed is True
     assert len(generated.day_changes) == 2
     assert len(generated.time_changes) == 2
-    assert generated.profile.character_label == "TestServer/Alpha (AutoStyria)"
+    assert generated.profile.character_label == "TestServer/Alpha (AutoStriya)"
