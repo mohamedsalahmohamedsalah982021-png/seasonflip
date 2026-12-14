@@ -1,0 +1,91 @@
+{
+  "Loop": {
+    "DontWalkAround": true,
+    "Script": {
+      "Grind-Job.txt": {
+        "Enabled": true,
+        "Path": "Grind-Job.txt"
+      }
+    }
+  },
+  "Training Area": {
+    "Radius": 35
+  },
+  "Town": {
+    "ContinueTownScripts": true
+  },
+  "Conditions": [
+    {
+      "Enabled": true,
+      "if": [
+        {
+          "if": 80,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 81,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 1,
+          "value_1": "21:00",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 4,
+          "value_1": "21:10",
+          "value_2": ""
+        }
+      ],
+      "then": [
+        {
+          "then": 17,
+          "value": "job_switch",
+          "value_2": ""
+        }
+      ]
+    },
+    {
+      "Enabled": true,
+      "if": [
+        {
+          "if": 80,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 81,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 1,
+          "value_1": "15:50",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 4,
+          "value_1": "16:00",
+          "value_2": ""
+        }
+      ],
+      "then": [
+        {
+          "then": 17,
+          "value": "job_return",
+          "value_2": ""
+        }
+      ]
+    }
+  ]
+}

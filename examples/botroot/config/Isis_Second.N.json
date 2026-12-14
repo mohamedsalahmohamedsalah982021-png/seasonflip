@@ -1,0 +1,55 @@
+{
+  "Loop": {
+    "DontWalkAround": true,
+    "Script": {
+      "Grind-N.txt": {
+        "Enabled": true,
+        "Path": "Grind-N.txt"
+      }
+    }
+  },
+  "Training Area": {
+    "Radius": 35
+  },
+  "Town": {
+    "ContinueTownScripts": true
+  },
+  "Conditions": [
+    {
+      "Enabled": true,
+      "if": [
+        {
+          "if": 80,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 81,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 1,
+          "value_1": "00:00",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 4,
+          "value_1": "00:40",
+          "value_2": ""
+        }
+      ],
+      "then": [
+        {
+          "then": 17,
+          "value": "autostyria_register",
+          "value_2": ""
+        }
+      ]
+    }
+  ]
+}

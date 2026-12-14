@@ -1,0 +1,91 @@
+{
+  "Loop": {
+    "DontWalkAround": true,
+    "Script": {
+      "Grind-N.txt": {
+        "Enabled": true,
+        "Path": "Grind-N.txt"
+      }
+    }
+  },
+  "Skills": {
+    "DontCastSkills": true
+  },
+  "Town": {
+    "ContinueTownScripts": false
+  },
+  "Conditions": [
+    {
+      "Enabled": true,
+      "if": [
+        {
+          "if": 79,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 80,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 1,
+          "value_1": "23:55",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 4,
+          "value_1": "00:35",
+          "value_2": ""
+        }
+      ],
+      "then": [
+        {
+          "then": 17,
+          "value": "autostyria_prepare",
+          "value_2": ""
+        }
+      ]
+    },
+    {
+      "Enabled": true,
+      "if": [
+        {
+          "if": 79,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 80,
+          "op": 2,
+          "value_1": "",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 1,
+          "value_1": "00:00",
+          "value_2": ""
+        },
+        {
+          "if": 47,
+          "op": 4,
+          "value_1": "00:40",
+          "value_2": ""
+        }
+      ],
+      "then": [
+        {
+          "then": 17,
+          "value": "autostyria_register",
+          "value_2": ""
+        }
+      ]
+    }
+  ]
+}

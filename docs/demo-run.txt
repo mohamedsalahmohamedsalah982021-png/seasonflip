@@ -1,0 +1,99 @@
+# A real run of seasonflip 0.1.0 on the example tree
+
+$ cp -r examples/botroot /tmp/seasonflip-demo
+$ seasonflip plan --config /tmp/seasonflip-demo/botroot/config --to winter
+seasonflip plan  summer -> winter
+config: /tmp/seasonflip-demo/botroot/config
+recorded season: unknown (no migration recorded here)
+detected season: summer (2 summer value(s), 0 winter value(s))
+schedule mode file: summer
+
+4 character(s), 4 profile file(s), 4 with changes
+
+TestServer/SampleN (AutoStyria)
+  TestServer_SampleN.AutoStyria.json  2 block(s), 8 change(s)
+    Conditions[0].if[0]          day  79 -> 78  (Friday)
+    Conditions[0].if[1]          day  80 -> 79  (Saturday)
+    Conditions[0].if[2].value_1  time 23:55 -> 22:55
+    Conditions[0].if[3].value_1  time 00:35 -> 23:35
+    Conditions[1].if[0]          day  79 -> 78  (Friday)
+    Conditions[1].if[1]          day  80 -> 79  (Saturday)
+    Conditions[1].if[2].value_1  time 00:00 -> 23:00
+    Conditions[1].if[3].value_1  time 00:40 -> 23:40
+
+TestServer/SampleN (Job)
+  TestServer_SampleN.Job.json  2 block(s), 8 change(s)
+    Conditions[0].if[0]          day  81 -> 80  (Sunday)
+    Conditions[0].if[1]          day  75 -> 81  (Monday)
+    Conditions[0].if[2].value_1  time 22:00 -> 21:00
+    Conditions[0].if[3].value_1  time 22:10 -> 21:10
+    Conditions[1].if[0]          day  81 -> 80  (Sunday)
+    Conditions[1].if[1]          day  75 -> 81  (Monday)
+    Conditions[1].if[2].value_1  time 16:50 -> 15:50
+    Conditions[1].if[3].value_1  time 17:00 -> 16:00
+
+TestServer/SampleN (N)
+  TestServer_SampleN.N.json  4 block(s), 16 change(s)
+    Conditions[0].if[0]          day  79 -> 78  (Friday)
+    Conditions[0].if[1]          day  80 -> 79  (Saturday)
+    Conditions[0].if[2].value_1  time 23:55 -> 22:55
+    Conditions[0].if[3].value_1  time 00:35 -> 23:35
+    Conditions[1].if[0]          day  79 -> 78  (Friday)
+    Conditions[1].if[1]          day  80 -> 79  (Saturday)
+    Conditions[1].if[2].value_1  time 00:00 -> 23:00
+    Conditions[1].if[3].value_1  time 00:40 -> 23:40
+    Conditions[2].if[0]          day  79 -> 78  (Friday)
+    Conditions[2].if[1]          day  80 -> 79  (Saturday)
+    Conditions[2].if[2].value_1  time 00:46 -> 23:46
+    Conditions[2].if[3].value_1  time 00:58 -> 23:58
+    Conditions[3].if[0]          day  79 -> 78  (Friday)
+    Conditions[3].if[1]          day  80 -> 79  (Saturday)
+    Conditions[3].if[2].value_1  time 01:05 -> 00:05
+    Conditions[3].if[3].value_1  time 01:20 -> 00:20
+
+Isis/Second (N)
+  Isis_Second.N.json  1 block(s), 4 change(s)
+    Conditions[0].if[0]          day  80 -> 79  (Saturday)
+    Conditions[0].if[1]          day  81 -> 80  (Sunday)
+    Conditions[0].if[2].value_1  time 00:00 -> 23:00
+    Conditions[0].if[3].value_1  time 00:40 -> 23:40
+
+notes
+  - AutoParty_ScheduleMode.txt says summer; this migration writes winter conditions. seasonflip does not change that file: set the schedule mode in the plugin so the two agree.
+
+4 file(s) would change: 18 day id(s), 18 time(s). Nothing written.
+
+$ seasonflip apply --config /tmp/seasonflip-demo/botroot/config --to winter        # no --write
+
+4 file(s) would change: 18 day id(s), 18 time(s). Nothing written: pass --write to apply this plan.
+[exit 2: nothing written]
+
+$ seasonflip apply --config /tmp/seasonflip-demo/botroot/config --to winter --write
+
+4 file(s) would change: 18 day id(s), 18 time(s). Wrote 4 file(s).
+backup: .seasonflip/backups/20261214T053225Z
+migration 4888fe573174 recorded; `seasonflip revert --config /tmp/seasonflip-demo/botroot/config` undoes it
+[exit 0]
+
+$ seasonflip status --config /tmp/seasonflip-demo/botroot/config
+seasonflip status
+config: /tmp/seasonflip-demo/botroot/config
+schedule mode file: summer
+recorded season: winter
+  2026-12-14T05:32:25.589907Z  summer -> winter  4 file(s)  open  backup .seasonflip/backups/20261214T053225Z
+profiles: 4 file(s), 2 character(s)
+  TestServer/SampleN
+  Isis/Second
+
+$ seasonflip apply --config /tmp/seasonflip-demo/botroot/config --to winter --write   # again
+4 file(s) would change: 18 day id(s), 18 time(s). Refused.
+reason: this config was already migrated to winter on 2026-12-14T05:32:25.589907Z; run `seasonflip revert` first, or pass --force if the profiles really are back in the other season; these profiles already look like winter (0 summer value(s), 2 winter value(s)); migrating them to winter would shift every time a second time. Run with --to summer instead, or pass --force if the guess is wrong
+[exit 2]
+
+$ seasonflip revert --config /tmp/seasonflip-demo/botroot/config --write
+
+restored 4 file(s) from .seasonflip/backups/20261214T053225Z
+[exit 0]
+
+$ diff -r examples/botroot/config /tmp/seasonflip-demo/botroot/config -x .seasonflip && echo identical
+identical: every profile is back to its original bytes
